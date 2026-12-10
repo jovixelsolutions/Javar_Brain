@@ -298,7 +298,7 @@ export default function App() {
           </div>
         )}
 
-        <main className="mx-auto w-full max-w-[1440px] flex-1 p-6">
+        <main className="mx-auto w-full max-w-360px flex-1 p-6">
           {activeTab === 'overview' && (
             <OverviewSection
               overview={overview}
