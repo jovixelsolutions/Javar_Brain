@@ -1,0 +1,8 @@
+{
+  "name": "Javar AI Brain",
+  "description": "Independent multimodal memory, knowledge storage, association graph, consolidation, and retrieval engine for the Javar AI ecosystem.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

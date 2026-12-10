@@ -1,0 +1,38 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: ${PGDATABASE:-javar_brain}
+      POSTGRES_USER: ${PGUSER:-javar}
+      POSTGRES_PASSWORD: ${PGPASSWORD:-javar_dev_password}
+    ports:
+      - "5432:5432"
+    volumes:
+      - javar_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PGUSER:-javar} -d ${PGDATABASE:-javar_brain}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  brain-api:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGHOST: postgres
+      PGPORT: 5432
+      PGDATABASE: ${PGDATABASE:-javar_brain}
+      PGUSER: ${PGUSER:-javar}
+      PGPASSWORD: ${PGPASSWORD:-javar_dev_password}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      BRAIN_DATA_DIR: /data/brain
+    ports:
+      - "8000:8000"
+    volumes:
+      - javar_objects:/data/brain
+
+volumes:
+  javar_pgdata:
+  javar_objects:
